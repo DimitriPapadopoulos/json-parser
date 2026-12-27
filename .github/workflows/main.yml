@@ -16,7 +16,7 @@ jobs:
           - macos-latest
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - if: (!contains(matrix.os, 'mac'))
         run:              c89 -ansi -Wall -Wpedantic -Werror -pedantic -pedantic-errors -D_ANSI_SOURCE                     -shared                        json.c -lm -o json-gcc-c89-notrack
@@ -127,7 +127,7 @@ jobs:
             targarch: x86
     runs-on: ${{ case(matrix.hostarch == 'arm64', 'windows-11-vs2026-arm', 'windows-latest') }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Add cl.exe to path
         uses: ilammy/msvc-dev-cmd@v1
